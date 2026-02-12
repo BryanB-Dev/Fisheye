@@ -15,6 +15,8 @@ export default function SortBar({ medias, onSortChange }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
+  const listboxId = "sort-media-options";
+  const labelId = "sort-media-label";
 
   // Sort medias based on selection
   const getSortedMedias = (sortType) => {
@@ -95,7 +97,7 @@ export default function SortBar({ medias, onSortChange }) {
 
   return (
     <div className={styles.sortBar} ref={menuRef}>
-      <span className={styles.sortLabel}>Trier par</span>
+      <span id={labelId} className={styles.sortLabel}>Trier par</span>
       <div className={styles.sortDropdown}>
         <button
           ref={buttonRef}
@@ -105,21 +107,25 @@ export default function SortBar({ medias, onSortChange }) {
           onKeyDown={handleKeyDown}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
-          aria-label="Trier les médias"
+          aria-labelledby={labelId}
+          aria-controls={listboxId}
         >
           {selectedLabel}
         </button>
 
         {isOpen && (
           <ul
+            id={listboxId}
             className={styles.sortMenu}
             role="listbox"
             aria-label="Options de tri"
           >
             {SORT_OPTIONS.map((option, index) => (
-              <li key={option.value} role="option">
+              <li key={option.value} role="none">
                 <button
                   type="button"
+                  role="option"
+                  id={`sort-option-${option.value}`}
                   className={`${styles.sortMenuItem} ${
                     index === activeIndex ? styles.sortMenuItemActive : ""
                   } ${

@@ -51,7 +51,7 @@ export default function LightboxModal({ mediaList, initialIndex = 0, onClose }) 
         className={styles.lightbox}
         role="dialog"
         aria-modal="true"
-        aria-label="image closeup view"
+        aria-label="Aperçu du média"
         onClick={(event) => event.stopPropagation()}
         ref={dialogRef}
         tabIndex={-1}
@@ -73,6 +73,7 @@ export default function LightboxModal({ mediaList, initialIndex = 0, onClose }) 
               src={`/${currentMedia.video}`}
               controls
               className={styles.lightboxVideo}
+              aria-label={currentMedia.title}
             />
           )}
         </div>
@@ -82,7 +83,7 @@ export default function LightboxModal({ mediaList, initialIndex = 0, onClose }) 
           type="button"
           className={styles.lightboxClose}
           onClick={onClose}
-          aria-label="Close dialog"
+          aria-label="Fermer la lightbox"
         >
           ×
         </button>
@@ -92,7 +93,7 @@ export default function LightboxModal({ mediaList, initialIndex = 0, onClose }) 
           type="button"
           className={styles.lightboxPrev}
           onClick={handlePrevious}
-          aria-label="Previous image"
+          aria-label="Média précédent"
         >
           <span className={styles.lightboxArrow}>‹</span>
         </button>
@@ -102,7 +103,7 @@ export default function LightboxModal({ mediaList, initialIndex = 0, onClose }) 
           type="button"
           className={styles.lightboxNext}
           onClick={handleNext}
-          aria-label="Next image"
+          aria-label="Média suivant"
         >
           <span className={styles.lightboxArrow}>›</span>
         </button>

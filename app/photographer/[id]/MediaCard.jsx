@@ -11,6 +11,7 @@ export default function MediaCard({ media, mediaList, mediaIndex }) {
       <LightboxTrigger
         mediaList={mediaList}
         mediaIndex={mediaIndex}
+        ariaLabel={`Ouvrir ${media.title} en lightbox`}
       >
         <div className={styles.mediaThumb}>
           {media.image ? (

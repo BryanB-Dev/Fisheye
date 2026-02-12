@@ -4,7 +4,6 @@ import { useState } from "react";
 import styles from "./page.module.css";
 import SortBar from "./SortBar";
 import MediaCard from "./MediaCard";
-import LightboxTrigger from "./LightboxTrigger";
 
 export default function PhotographerContent({ medias }) {
   const [sortedMedias, setSortedMedias] = useState(medias);
@@ -15,20 +14,17 @@ export default function PhotographerContent({ medias }) {
 
   return (
     <>
-      <div className={styles.sortBar} aria-label="Tri des médias">
-        <SortBar medias={medias} onSortChange={handleSortChange} />
-      </div>
+      <SortBar medias={medias} onSortChange={handleSortChange} />
 
       <section className={styles.mediaSection} aria-label="Galerie">
         <div className={styles.mediaGrid}>
           {sortedMedias.map((media, index) => (
-            <LightboxTrigger
+            <MediaCard
               key={media.id}
+              media={media}
               mediaList={sortedMedias}
               mediaIndex={index}
-            >
-              <MediaCard media={media} />
-            </LightboxTrigger>
+            />
           ))}
         </div>
       </section>
