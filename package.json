@@ -15,10 +15,10 @@
     "deploy:vercel:prod": "npx vercel --prod"
   },
   "dependencies": {
-    "@prisma/adapter-better-sqlite3": "^7.3.0",
-    "@prisma/client": "^7.3.0",
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "better-sqlite3": "^12.6.2",
-    "next": "16.1.6",
+    "next": "16.5.1",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },
@@ -27,9 +27,12 @@
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "eslint": "^9.0.0",
-    "eslint-config-next": "16.1.6",
+    "eslint-config-next": "16.5.1",
     "prisma": "^7.3.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "effect": "^3.22.6"
   }
 }
