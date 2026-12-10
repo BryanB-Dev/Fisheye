@@ -13,12 +13,18 @@ const fallbackLikesMap = new Map(
   fallbackMedias.map((media) => [media.id, media.likes])
 );
 
+// No usable database (missing file, read-only file system, or an empty file without the tables,
+// as on Vercel): fall back to the JSON data.
 const isSqliteUnavailableError = (error) => {
   if (!error) return false;
 
+  const message = String(error.message || "").toLowerCase();
   return (
     error.code === "SQLITE_CANTOPEN" ||
-    String(error.message || "").toLowerCase().includes("unable to open database file")
+    error.code === "P2021" ||
+    message.includes("unable to open database file") ||
+    message.includes("no such table") ||
+    message.includes("does not exist in the current database")
   );
 };
 
