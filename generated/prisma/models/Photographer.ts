@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums"
+import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Photographer
@@ -210,7 +210,7 @@ export type PhotographerGroupByOutputType = {
   _max: PhotographerMaxAggregateOutputType | null
 }
 
-type GetPhotographerGroupByPayload<T extends PhotographerGroupByArgs> = Prisma.PrismaPromise<
+export type GetPhotographerGroupByPayload<T extends PhotographerGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<PhotographerGroupByOutputType, T['by']> &
       {
@@ -1209,6 +1209,11 @@ export type PhotographerFindManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Skip the first `n` Photographers.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Photographers.
+   */
   distinct?: Prisma.PhotographerScalarFieldEnum | Prisma.PhotographerScalarFieldEnum[]
 }
 
